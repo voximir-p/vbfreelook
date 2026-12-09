@@ -49,17 +49,18 @@ dependencies {
 }
 
 tasks.named<Copy>("processResources") {
-	val stringProperties = project.properties
-		.filterValues { it is String }
-		.mapValues { it.value.toString() }
+	val stringProperties = providers.gradlePropertiesPrefixedBy("").get()
+		.filterKeys { !it.startsWith("org.gradle.") }
 
-	// Groovy template expansion treats dots as property traversal (a.b.c), so
-	// expose underscore aliases for dotted gradle property names.
+	// Groovy template expansion treats dots as property traversal and hyphens
+	// as subtraction, so expose underscore aliases for both.
 	val templateProperties = buildMap {
 		putAll(stringProperties)
-		stringProperties
-			.filterKeys { '.' in it }
-			.forEach { (key, value) -> put(key.replace('.', '_'), value) }
+		stringProperties.forEach { (key, value) ->
+			val alias = key.replace('.', '_').replace('-', '_')
+			if (alias != key) put(alias, value)
+		}
+		put("version", modVersion)
 	}
 
 	inputs.properties(templateProperties)
