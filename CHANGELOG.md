@@ -13,5 +13,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of the project.
 
-[unreleased]: https://github.com/voximir-p/hud-utils/compare/0.1.0+mc26.3-26.4...HEAD
-[0.1.0]: https://github.com/voximir-p/hud-utils/releases/tag/0.1.0+mc26.3-26.4
+[unreleased]: https://github.com/voximir-p/vbfreelook/compare/0.1.0+mc26.3-26.4...HEAD
+[0.1.0]: https://github.com/voximir-p/vbfreelook/releases/tag/0.1.0+mc26.3-26.4
