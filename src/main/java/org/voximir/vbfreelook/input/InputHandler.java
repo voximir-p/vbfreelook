@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 import org.voximir.vbfreelook.VBFreelook;
 import org.voximir.vbfreelook.config.SettingsGuiFactory;
 import org.voximir.vbfreelook.freelook.FreelookState;
@@ -22,8 +21,8 @@ public final class InputHandler {
     }
 
     public static void registerKeys() {
-        FREELOOK_KEY = registerKey("freelook", GLFW.GLFW_KEY_LEFT_ALT, KeyCategories.VBFREELOOK_CATEGORY);
-        SETTINGS_KEY = registerKey("settings", GLFW.GLFW_KEY_F12, KeyCategories.VBFREELOOK_CATEGORY);
+        FREELOOK_KEY = registerKey("freelook", InputConstants.KEY_LALT, KeyCategories.VBFREELOOK_CATEGORY);
+        SETTINGS_KEY = registerKey("settings", InputConstants.KEY_F12, KeyCategories.VBFREELOOK_CATEGORY);
     }
 
     public static void registerEvents() {
@@ -49,13 +48,13 @@ public final class InputHandler {
 
     private static void handleSettingsKey(Minecraft client) {
         while (SETTINGS_KEY.consumeClick()) {
-            client.setScreen(SettingsGuiFactory.createSettingsGui(client.screen));
+            client.setScreenAndShow(SettingsGuiFactory.createSettingsGui(client.gui.screen()));
         }
     }
 
     private static KeyMapping registerKey(String id, int code, KeyMapping.Category category) {
         return KeyMappingHelper.registerKeyMapping(
-                new KeyMapping(KEY_TRANSLATION_PREFIX + id, InputConstants.Type.KEYSYM, code, category)
+                new KeyMapping(KEY_TRANSLATION_PREFIX + id, InputConstants.Type.KEYBOARD, code, category)
         );
     }
 }
