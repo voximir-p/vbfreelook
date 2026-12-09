@@ -1,7 +1,6 @@
 package org.voximir.vbfreelook.mixins;
 
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -26,7 +25,7 @@ public class EntityMixin implements CameraStateAccessor {
             float xDelta = (float) yo * 0.15f;
             float yDelta = (float) xo * 0.15f;
 
-            this.freelookXRot = Mth.clamp(this.freelookXRot + xDelta, -90.0f, 90.0f);
+            this.freelookXRot = Math.clamp(this.freelookXRot + xDelta, -90.0f, 90.0f);
             this.freelookYRot += yDelta;
 
             ci.cancel();
