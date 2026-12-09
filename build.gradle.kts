@@ -39,13 +39,13 @@ dependencies {
 	implementation("maven.modrinth:yacl:$yaclVersion")
 
 	// Only for config reference
-	runtimeOnly("maven.modrinth:do-a-barrel-roll:3.8.4+26.1-fabric")
-	runtimeOnly("maven.modrinth:zoomify:2.16.0+26.1")
-	runtimeOnly("maven.modrinth:freelook:1.3.0")
+	// runtimeOnly("maven.modrinth:do-a-barrel-roll:3.8.4+26.1-fabric")
+	runtimeOnly("maven.modrinth:zoomify:2.17.2+mc26.4")
+	// runtimeOnly("maven.modrinth:freelook:1.3.0")
 
 	// Required for the reference mods
 	runtimeOnly("maven.modrinth:fabric-language-kotlin:1.13.10+kotlin.2.3.20")
-	runtimeOnly("maven.modrinth:cicada:0.15.1+26.1")
+	// runtimeOnly("maven.modrinth:cicada:0.15.1+26.1")
 }
 
 tasks.named<Copy>("processResources") {
