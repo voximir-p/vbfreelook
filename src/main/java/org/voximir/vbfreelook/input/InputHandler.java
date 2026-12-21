@@ -53,8 +53,14 @@ public final class InputHandler {
     }
 
     private static KeyMapping registerKey(String id, int code, KeyMapping.Category category) {
+        InputConstants.Type type;
+        //? if <=26.2 {
+        type = InputConstants.Type.KEYSYM;
+        //?} else {
+        /*type = InputConstants.Type.KEYBOARD;
+        *///?}
         return KeyMappingHelper.registerKeyMapping(
-                new KeyMapping(KEY_TRANSLATION_PREFIX + id, InputConstants.Type.KEYBOARD, code, category)
+                new KeyMapping(KEY_TRANSLATION_PREFIX + id, type, code, category)
         );
     }
 }

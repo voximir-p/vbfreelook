@@ -1,25 +1,25 @@
 plugins {
-	// `maven-publish`
 	id("net.fabricmc.fabric-loom")
 	id("me.fallenbreath.yamlang") version "1.5.0"
 }
 
-fun getProperty(name: String) = providers.gradleProperty(name).get()
+val minecraftVersion = sc.current.version
+val loaderVersion = property("loader.version") as String
+val loaderVersionRange = property("loader.version.range") as String
+val javaVersion = (property("java.version") as String).toInt()
+val javaVersionRange = property("java.version.range") as String
 
-val minecraftVersion = getProperty("minecraft.version")
-val loaderVersion = getProperty("loader.version")
-val javaVersion = getProperty("java.version").toInt()
+val modVersion = property("mod.version") as String
+val modGroup = property("mod.group") as String
+val modId = property("mod.id") as String
+val modName = property("mod.name") as String
+val modDescription = property("mod.desc") as String
 
-val modVersion = getProperty("mod.version")
-val modGroup = getProperty("mod.group")
-val modId = getProperty("mod.id")
+val depsFabricApi = property("deps.fabric-api") as String
+val depsModmenu = property("deps.modmenu") as String
+val depsYacl = property("deps.yacl") as String
 
-val fabricApiVersion = getProperty("fabric-api.version")
-val modmenuVersion = getProperty("modmenu.version")
-val yaclVersion = getProperty("yacl.version")
-
-version = modVersion
-group = modGroup
+val depsYaclRange = property("deps.yacl.range") as String
 
 repositories {
 	maven("https://maven.terraformersmc.com/releases")
@@ -33,35 +33,33 @@ dependencies {
 	minecraft("com.mojang:minecraft:$minecraftVersion")
 
 	implementation("net.fabricmc:fabric-loader:$loaderVersion")
-	implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
+	implementation("net.fabricmc.fabric-api:fabric-api:$depsFabricApi")
 
-	implementation("com.terraformersmc:modmenu:$modmenuVersion")
-	implementation("maven.modrinth:yacl:$yaclVersion")
+	implementation("com.terraformersmc:modmenu:$depsModmenu")
+	implementation("maven.modrinth:yacl:$depsYacl")
 
 	// Only for config reference
 	// runtimeOnly("maven.modrinth:do-a-barrel-roll:3.8.4+26.1-fabric")
-	runtimeOnly("maven.modrinth:zoomify:2.17.2+mc26.4")
+	// runtimeOnly("maven.modrinth:zoomify:2.17.2+mc26.4")
 	// runtimeOnly("maven.modrinth:freelook:1.3.0")
 
 	// Required for the reference mods
-	runtimeOnly("maven.modrinth:fabric-language-kotlin:1.13.10+kotlin.2.3.20")
+	// runtimeOnly("maven.modrinth:fabric-language-kotlin:1.13.10+kotlin.2.3.20")
 	// runtimeOnly("maven.modrinth:cicada:0.15.1+26.1")
 }
 
 tasks.named<Copy>("processResources") {
-	val stringProperties = providers.gradlePropertiesPrefixedBy("").get()
-		.filterKeys { !it.startsWith("org.gradle.") }
-
-	// Groovy template expansion treats dots as property traversal and hyphens
-	// as subtraction, so expose underscore aliases for both.
-	val templateProperties = buildMap {
-		putAll(stringProperties)
-		stringProperties.forEach { (key, value) ->
-			val alias = key.replace('.', '_').replace('-', '_')
-			if (alias != key) put(alias, value)
-		}
-		put("version", modVersion)
-	}
+	val templateProperties = mapOf(
+		"id" to modId,
+		"version" to modVersion,
+		"name" to modName,
+		"description" to modDescription,
+		"fabricloader" to loaderVersionRange,
+		"minecraft" to minecraftVersion,
+		"java_mixin" to "JAVA_${javaVersion}",
+		"java" to javaVersionRange,
+		"yet_another_config_lib_v3" to depsYaclRange,
+	)
 
 	inputs.properties(templateProperties)
 
@@ -92,22 +90,3 @@ yamlang {
 	targetSourceSets = listOf(sourceSets.main.get())
 	inputDir = "assets/$modId/lang"
 }
-
-/*
-// configure the maven publication
-publishing {
-	publications {
-		register<MavenPublication>("mavenJava") {
-			from(components["java"])
-		}
-	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
-	}
-}
-*/

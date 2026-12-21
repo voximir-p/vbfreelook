@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "vbfreelook",
+  "id": "${id}",
   "version": "${version}",
-  "name": "Voximir's Better Freelook",
-  "description": "Lets you look around without changing your movement direction.",
+  "name": "${name}",
+  "description": "${description}",
   "authors": [
     "Voximir"
   ],
@@ -26,10 +26,10 @@
     "vbfreelook.mixins.json"
   ],
   "depends": {
-    "fabricloader": "${loader_version_range}",
+    "fabricloader": "${fabricloader}",
     "fabric-api": "*",
-    "minecraft": "${minecraft_version_range}",
-    "java": "${java_version_range}",
-    "yet_another_config_lib_v3": "${yacl_version_range}"
+    "minecraft": "${minecraft}",
+    "java": "${java}",
+    "yet_another_config_lib_v3": "${yet_another_config_lib_v3}"
   }
 }

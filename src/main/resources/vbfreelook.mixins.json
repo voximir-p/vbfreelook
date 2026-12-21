@@ -1,7 +1,7 @@
 {
   "required": true,
   "package": "org.voximir.vbfreelook.mixins",
-  "compatibilityLevel": "JAVA_${java_version}",
+  "compatibilityLevel": "${java_mixin}",
   "mixins": [
     "CameraMixin",
     "EntityMixin"
